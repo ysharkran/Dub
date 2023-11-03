@@ -1,5 +1,5 @@
 import { DeviceTabs } from "@/lib/stats";
-import { LoadingSpinner, Modal, TabSelect } from "@dub/ui";
+import { LoadingSpinner, Modal, TabSelect, useRouterStuff } from "@dub/ui";
 import { fetcher } from "@dub/utils";
 import { Maximize } from "lucide-react";
 import { useContext, useState } from "react";
@@ -11,8 +11,7 @@ import DeviceIcon from "./device-icon";
 export default function Devices() {
   const [tab, setTab] = useState<DeviceTabs>("device");
 
-  const { baseApiPath, queryString, totalClicks, modal } =
-    useContext(StatsContext);
+  const { baseApiPath, queryString, modal } = useContext(StatsContext);
 
   const { data } = useSWR<
     ({
@@ -20,6 +19,7 @@ export default function Devices() {
     } & { clicks: number })[]
   >(`${baseApiPath}/${tab}?${queryString}`, fetcher);
 
+  const { queryParams } = useRouterStuff();
   const [showModal, setShowModal] = useState(false);
 
   const barList = (limit?: number) => (
@@ -29,11 +29,18 @@ export default function Devices() {
         data?.map((d) => ({
           icon: <DeviceIcon display={d[tab]} tab={tab} className="h-4 w-4" />,
           title: d[tab],
+          href: queryParams({
+            set: {
+              [tab]: d[tab],
+            },
+            getNewPath: true,
+          }) as string,
           clicks: d.clicks,
         })) || []
       }
-      totalClicks={totalClicks || 0}
+      maxClicks={data?.[0]?.clicks || 0}
       barBackground="bg-green-100"
+      setShowModal={setShowModal}
       {...(limit && { limit })}
     />
   );
@@ -46,13 +53,13 @@ export default function Devices() {
         className="max-w-lg"
       >
         <div className="border-b border-gray-200 px-6 py-4">
-          <h1 className="text-xl font-semibold">Devices</h1>
+          <h1 className="text-lg font-semibold">Devices</h1>
         </div>
         {barList()}
       </Modal>
       <div className="scrollbar-hide relative z-0 h-[400px] overflow-scroll border border-gray-200 bg-white px-7 py-5  sm:rounded-lg sm:border-gray-100 sm:shadow-lg">
         <div className="mb-5 flex justify-between">
-          <h1 className="text-xl font-semibold">Devices</h1>
+          <h1 className="text-lg font-semibold">Devices</h1>
           <TabSelect
             options={["device", "browser", "os"]}
             selected={tab}
@@ -76,7 +83,7 @@ export default function Devices() {
         {!modal && data && data.length > 9 && (
           <button
             onClick={() => setShowModal(true)}
-            className="absolute inset-x-0 bottom-4 z-10 mx-auto flex max-w-fit items-center space-x-2 rounded-md bg-white px-4 py-1.5 text-gray-500 transition-all hover:text-gray-800 active:scale-95"
+            className="absolute inset-x-0 bottom-4 z-10 mx-auto flex w-full items-center justify-center space-x-2 rounded-md bg-gradient-to-b from-transparent to-white py-2 text-gray-500 transition-all hover:text-gray-800 active:scale-95"
           >
             <Maximize className="h-4 w-4" />
             <p className="text-xs font-semibold uppercase">View all</p>
