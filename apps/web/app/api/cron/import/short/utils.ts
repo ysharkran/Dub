@@ -5,7 +5,6 @@ import { APP_DOMAIN_WITH_NGROK } from "@dub/utils";
 import { sendEmail } from "emails";
 import LinksImported from "emails/links-imported";
 
-// recursive function to check if nextPageToken is not null, else break
 export const importLinksFromShort = async ({
   projectId,
   userId,
