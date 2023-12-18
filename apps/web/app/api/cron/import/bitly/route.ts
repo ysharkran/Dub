@@ -21,11 +21,11 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { projectId, bitlyGroup, keepTags } = body;
+    const { projectId, bitlyGroup, importTags } = body;
     const bitlyApiKey = await redis.get(`import:bitly:${projectId}`);
 
     let tagsToId: Record<string, string> | null = null;
-    if (keepTags === true) {
+    if (importTags === true) {
       const tagsImported = await redis.get(`import:bitly:${projectId}:tags`);
 
       if (!tagsImported) {
