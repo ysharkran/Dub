@@ -1,5 +1,4 @@
-import { ShortioDomainProps } from "@/lib/types";
-import { ModalContext } from "@/ui/modals/provider";
+import { ImportedDomainCountProps } from "@/lib/types";
 import {
   Button,
   InfoTooltip,
@@ -16,7 +15,6 @@ import {
   Dispatch,
   SetStateAction,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -35,7 +33,7 @@ function ImportShortModal({
   const { slug } = useParams() as { slug?: string };
   const searchParams = useSearchParams();
 
-  const { data: domains, isLoading } = useSWR<ShortioDomainProps[]>(
+  const { data: domains, isLoading } = useSWR<ImportedDomainCountProps[]>(
     slug && showImportShortModal && `/api/projects/${slug}/import/short`,
     fetcher,
     {
@@ -55,9 +53,9 @@ function ImportShortModal({
 
   const [submitting, setSubmitting] = useState(false);
 
-  const [selectedDomains, setSelectedDomains] = useState<ShortioDomainProps[]>(
-    [],
-  );
+  const [selectedDomains, setSelectedDomains] = useState<
+    ImportedDomainCountProps[]
+  >([]);
 
   const [importing, setImporting] = useState(false);
 
