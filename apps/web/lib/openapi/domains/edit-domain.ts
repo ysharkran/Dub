@@ -1,5 +1,5 @@
 import { openApiErrorResponses } from "@/lib/openapi/responses";
-import { DomainSchema, addDomainBodySchema, updateDomainBodySchema } from "@/lib/zod/schemas";
+import { DomainSchema, updateDomainBodySchema } from "@/lib/zod/schemas";
 import { ZodOpenApiOperationObject } from "zod-openapi";
 import { workspaceParamsSchema } from "../request";
 

@@ -5,7 +5,7 @@ import { workspaceParamsSchema } from "../request";
 
 export const deleteDomain: ZodOpenApiOperationObject = {
   operationId: "deleteDomain",
-  "x-speakeasy-name-override": "deleteDomain",
+  "x-speakeasy-name-override": "delete",
   summary: "Delete a domain",
   description: "Delete a domain from a workspace.",
   requestParams: {
