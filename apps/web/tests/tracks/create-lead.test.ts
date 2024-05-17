@@ -1,6 +1,6 @@
 import { trackLeadResponseSchema } from "@/lib/zod/schemas/leads";
 import { Tag } from "@prisma/client";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { IntegrationHarness } from "../utils/integration";
 
 const customer = {
@@ -11,55 +11,57 @@ const customer = {
   metadata: { plan: "enterprise" },
 };
 
-test.skip("POST /track/lead", async (ctx) => {
-  const h = new IntegrationHarness(ctx);
+describe.skip("POST /track/lead", async () => {
+  const h = new IntegrationHarness();
   const { workspace, http } = await h.init();
   const { workspaceId } = workspace;
   const clickId = "uxdcuMfBa5Nqnbwk";
 
-  // With required params
-  let response = await http.post<Tag>({
-    path: "/track/lead",
-    query: { workspaceId },
-    body: {
+  test("with required params", async () => {
+    const response = await http.post<Tag>({
+      path: "/track/lead",
+      query: { workspaceId },
+      body: {
+        clickId,
+        eventName: "Signup",
+        customerId: customer.customerId,
+      },
+    });
+
+    const parsed = trackLeadResponseSchema.safeParse(response.data);
+
+    expect(parsed.success).toBe(true);
+    expect(response.status).toEqual(200);
+    expect(response.data).toStrictEqual({
       clickId,
       eventName: "Signup",
       customerId: customer.customerId,
-    },
+      customerName: null,
+      customerEmail: null,
+      customerAvatar: null,
+      metadata: null,
+    });
   });
 
-  let parsed = trackLeadResponseSchema.safeParse(response.data);
+  test("with all params", async () => {
+    const response = await http.post<Tag>({
+      path: "/track/lead",
+      query: { workspaceId },
+      body: {
+        clickId,
+        eventName: "Signup",
+        ...customer,
+      },
+    });
 
-  expect(parsed.success).toBe(true);
-  expect(response.status).toEqual(201);
-  expect(response.data).toStrictEqual({
-    clickId,
-    eventName: "Signup",
-    customerId: customer.customerId,
-    customerName: null,
-    customerEmail: null,
-    customerAvatar: null,
-    metadata: null,
-  });
+    const parsed = trackLeadResponseSchema.safeParse(response.data);
 
-  // With all params
-  response = await http.post<Tag>({
-    path: "/track/lead",
-    query: { workspaceId },
-    body: {
+    expect(parsed.success).toBe(true);
+    expect(response.status).toEqual(200);
+    expect(response.data).toStrictEqual({
       clickId,
       eventName: "Signup",
       ...customer,
-    },
-  });
-
-  parsed = trackLeadResponseSchema.safeParse(response.data);
-
-  expect(parsed.success).toBe(true);
-  expect(response.status).toEqual(201);
-  expect(response.data).toStrictEqual({
-    clickId,
-    eventName: "Signup",
-    ...customer,
+    });
   });
 });
