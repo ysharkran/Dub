@@ -5,7 +5,7 @@ import { getDomainViaEdge } from "@/lib/planetscale";
 import {
   analyticsEndpointSchema,
   clickAnalyticsQuerySchema,
-} from "@/lib/zod/schemas/analytics";
+} from "@/lib/zod/schemas/click-analytics";
 import { NextResponse } from "next/server";
 
 // GET /api/analytics/clicks/[endpoint] – get click analytics
