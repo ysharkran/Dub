@@ -1,4 +1,4 @@
-import { getClicks } from "@/lib/analytics/clicks";
+import { getClicks } from "@/lib/analytics/get-clicks";
 import { withAdmin } from "@/lib/auth";
 import {
   analyticsEndpointSchema,
@@ -6,7 +6,7 @@ import {
 } from "@/lib/zod/schemas/clicks-analytics";
 import { NextResponse } from "next/server";
 
-// GET /api/admin/analytics/clicks – get click analytics for admin
+// GET /api/analytics/admin/clicks/[endpoint] – get click analytics for admin
 export const GET = withAdmin(async ({ params, searchParams }) => {
   const { endpoint } = analyticsEndpointSchema.parse(params);
   const parsedParams = clickAnalyticsQuerySchema.parse(searchParams);
