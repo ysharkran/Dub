@@ -26,14 +26,13 @@ gem install dub
 
 Initialize the Dub Ruby SDK by creating a new instance of the `Dub` struct.
 
-```go
+```ruby
 require 'dub'
 
-s = ::OpenApiSDK::Dub.new
-
-s.config_security(
+dub = ::OpenApiSDK::Dub.new
+dub.config_security(
   ::OpenApiSDK::Shared::Security.new(
-    token: "<DUB_API_KEY>",
+    token: ENV['DUB_API_KEY'],
   )
 )
 ```
@@ -53,7 +52,7 @@ req = ::OpenApiSDK::Operations::CreateLinkRequest.new(
   )
 )
 
-res = s.links.create(req)
+res = dub.links.create(req)
 
 puts res.raw_response.body
 ```
@@ -74,7 +73,7 @@ req = ::OpenApiSDK::Operations::CreateLinkRequest.new(
   )
 )
 
-res = s.links.create(req)
+res = dub.links.create(req)
 
 puts res.raw_response.body
 ```
@@ -90,7 +89,7 @@ req = ::OpenApiSDK::Operations::UpsertLinkRequest.new(
   ),
 )
 
-res = s.links.upsert(req)
+res = dub.links.upsert(req)
 
 puts res.raw_response.body
 ```
@@ -112,7 +111,7 @@ req = ::OpenApiSDK::Operations::UpdateLinkRequest.new(
   ),
 )
 
-res = s.links.update(req)
+res = dub.links.update(req)
 
 puts res.raw_response.body
 ```
@@ -128,7 +127,7 @@ req = ::OpenApiSDK::Operations::RetrieveAnalyticsRequest.new(
   group_by: ::OpenApiSDK::Operations::GroupBy::TIMESERIES
 )
 
-res = s.analytics.retrieve(req)
+res = dub.analytics.retrieve(req)
 
 puts res.raw_response.body
 ```
