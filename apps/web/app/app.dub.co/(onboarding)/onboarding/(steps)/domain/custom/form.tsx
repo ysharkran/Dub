@@ -1,23 +1,21 @@
 "use client";
 
-import useWorkspace from "@/lib/swr/use-workspace";
 import { AddEditDomainForm } from "@/ui/domains/add-edit-domain-form";
-import { useRouter } from "next/navigation";
+import { useOnboardingProgress } from "../../../use-onboarding-progress";
 
 export function Form() {
-  const { slug } = useWorkspace();
-  const router = useRouter();
+  const { continueTo } = useOnboardingProgress();
 
   return (
     <div>
       <AddEditDomainForm
         onSuccess={() => {
-          router.push(`/onboarding/invite?slug=${slug}`);
+          continueTo("invite");
         }}
       />
       <button
         type="button"
-        onClick={() => router.push(`/onboarding/invite?slug=${slug}`)}
+        onClick={() => continueTo("invite")}
         className="mt-4 w-full text-center text-sm text-gray-500 transition-colors hover:text-gray-700"
       >
         I'll do this later
