@@ -1,13 +1,11 @@
 import { DYNADOT_API_KEY, DYNADOT_BASE_URL } from "./constants";
 
-console.log({DYNADOT_API_KEY, DYNADOT_BASE_URL})
-
-export const searchDomains = async (keyword: string) => {
+export const searchDomains = async ({ domain }: { domain: string }) => {
   const searchParams = new URLSearchParams({
     key: DYNADOT_API_KEY,
+    domain0: domain,
+    domain1: domain,
     command: "search",
-    domain0: keyword,
-    domain1: keyword,
     show_price: "1",
     currency: "USD",
   });
