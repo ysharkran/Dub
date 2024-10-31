@@ -15,7 +15,7 @@ const onboardPartnerSchema = z.object({
   description: z.string().nullable(),
 });
 
-// Update the notification preference for a user in a workspace
+// Onboard a new partner
 export const onboardPartner = authUserActionClient
   .schema(onboardPartnerSchema)
   .action(async ({ ctx, parsedInput }) => {
