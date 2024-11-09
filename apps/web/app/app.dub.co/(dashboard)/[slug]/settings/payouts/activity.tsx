@@ -26,11 +26,11 @@ const StatusBadgeVariants = {
   flagged: "warning",
 };
 
-export const Activity = () => {
+export const WorkspaceDepositActivity = () => {
   const { id: workspaceId } = useWorkspace();
 
   const { data, error } = useSWR<DotsTransfers>(
-    `/api/dots/transfers?workspaceId=${workspaceId}`,
+    `/api/workspaces/${workspaceId}/deposits`,
     fetcher,
   );
 
@@ -72,7 +72,7 @@ export const Activity = () => {
   return (
     <div>
       <h2 className="text-base font-semibold text-neutral-900">
-        Recent activity
+        Recent deposits
       </h2>
       <div className="mt-3">
         <Table {...table} />
