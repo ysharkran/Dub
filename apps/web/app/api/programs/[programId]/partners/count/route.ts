@@ -3,12 +3,6 @@ import { withWorkspace } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ProgramEnrollmentStatus } from "@prisma/client";
 import { NextResponse } from "next/server";
-import z from "zod";
-
-const responseSchema = z.object({
-  status: z.nativeEnum(ProgramEnrollmentStatus),
-  _count: z.number(),
-});
 
 // GET /api/programs/[programId]/partners/count
 export const GET = withWorkspace(async ({ workspace, params }) => {
