@@ -15,7 +15,7 @@ export default function useReferralAnalytics(params?: PartnerAnalyticsFilters) {
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
 
-  const { data, error, isLoading } = useSWR<any>(
+  const { data, error } = useSWR<any>(
     `/api/analytics/client?${searchParams.toString()}`,
     fetcher,
     {
@@ -26,6 +26,6 @@ export default function useReferralAnalytics(params?: PartnerAnalyticsFilters) {
   return {
     data,
     error,
-    isLoading,
+    loading: !data && !error,
   };
 }
