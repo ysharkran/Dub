@@ -2,7 +2,6 @@
 
 import { InstalledIntegrationInfoProps } from "@/lib/types";
 import { ConfigureWebhook } from "../../common/ui/configure-webhook";
-import { supportedEvents } from "../utils";
 
 export const SlackSettings = (props: InstalledIntegrationInfoProps) => {
   const { installed, webhookId } = props;
@@ -12,7 +11,13 @@ export const SlackSettings = (props: InstalledIntegrationInfoProps) => {
       {installed && webhookId && (
         <ConfigureWebhook
           webhookId={webhookId}
-          supportedEvents={supportedEvents}
+          supportedEvents={[
+            "link.created",
+            "link.updated",
+            "link.deleted",
+            "lead.created",
+            "sale.created",
+          ]}
         />
       )}
     </>
