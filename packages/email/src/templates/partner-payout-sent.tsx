@@ -1,4 +1,4 @@
-import { currencyFormatter, DUB_WORDMARK } from "@dub/utils";
+import { currencyFormatter, DUB_WORDMARK, formatDate } from "@dub/utils";
 import {
   Body,
   Container,
@@ -24,8 +24,8 @@ export function PartnerPayoutSent({
   payout = {
     id: "po_8VuCr2i7WnG65d4TNgZO19fT",
     amount: 490,
-    startDate: "Nov 1, 2024",
-    endDate: "Nov 30, 2024",
+    startDate: new Date("2024-11-01"),
+    endDate: new Date("2024-11-30"),
   },
 }: {
   email: string;
@@ -37,15 +37,25 @@ export function PartnerPayoutSent({
   payout: {
     id: string;
     amount: number;
-    startDate: string;
-    endDate: string;
+    startDate: Date;
+    endDate: Date;
   };
 }) {
-  const linkToPayout = `https://partners.dub.co/settings/payouts?payoutId=${payout.id}`;
-
   const saleAmountInDollars = currencyFormatter(payout.amount / 100, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+  });
+
+  const startDate = formatDate(payout.startDate, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+  const endDate = formatDate(payout.endDate, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
   });
 
   return (
@@ -71,8 +81,8 @@ export function PartnerPayoutSent({
               <strong className="text-black">{program.name}</strong> has sent
               you <strong className="text-black">{saleAmountInDollars}</strong>{" "}
               for affiliate sales made from{" "}
-              <strong className="text-black">{payout.startDate}</strong> to{" "}
-              <strong className="text-black">{payout.endDate}</strong>.
+              <strong className="text-black">{startDate}</strong> to{" "}
+              <strong className="text-black">{endDate}</strong>.
             </Text>
             <Text className="text-sm leading-6 text-gray-600">
               The funds are on their way to your account.
@@ -81,7 +91,7 @@ export function PartnerPayoutSent({
             <Section className="mb-12 mt-8">
               <Link
                 className="rounded-md bg-neutral-900 px-4 py-3 text-[12px] font-medium text-white no-underline"
-                href={linkToPayout}
+                href={`https://partners.dub.co/settings/payouts?payoutId=${payout.id}`}
               >
                 View payout
               </Link>
