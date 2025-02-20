@@ -16,7 +16,7 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
-// POST /api/track/click – Track a click event from client side
+// POST /api/track/click – Track a click event from the client-side
 export const POST = withAxiom(
   async (req: AxiomRequest) => {
     try {
