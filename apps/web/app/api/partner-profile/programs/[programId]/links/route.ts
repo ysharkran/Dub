@@ -35,7 +35,7 @@ export const POST = withPartnerProfile(
       throw new DubApiError({
         code: "bad_request",
         message:
-          "You need to set a domain and url for this program before creating a partner.",
+          "This program needs a domain and URL set before creating a link.",
       });
     }
 
