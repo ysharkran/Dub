@@ -1,9 +1,10 @@
+import { verifyAnalyticsAllowedHostnames } from "@/lib/analytics/verify-analytics-allowed-hostnames";
 import { DubApiError, handleAndReturnErrorResponse } from "@/lib/api/errors";
 import { parseRequestBody } from "@/lib/api/utils";
-import { conn } from "@/lib/planetscale/connection";
+import { getLinkWithAllowedHostnames } from "@/lib/planetscale/get-link-with-allowed-hostnames";
 import { recordClick } from "@/lib/tinybird";
 import { ratelimit, redis } from "@/lib/upstash";
-import { isValidUrl, LOCALHOST_IP, nanoid, punyEncode } from "@dub/utils";
+import { isValidUrl, LOCALHOST_IP, nanoid } from "@dub/utils";
 import { ipAddress, waitUntil } from "@vercel/functions";
 import { AxiomRequest, withAxiom } from "next-axiom";
 import { NextResponse } from "next/server";
@@ -16,7 +17,7 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
-// POST /api/track/click – Track a click event from client side
+// POST /api/track/click – Track a click event from the client-side
 export const POST = withAxiom(
   async (req: AxiomRequest) => {
     try {
@@ -42,18 +43,7 @@ export const POST = withAxiom(
         });
       }
 
-      const { rows } = await conn.execute<{
-        id: string;
-        url: string;
-        projectId: string;
-        allowedHostnames: string[];
-      }>(
-        "SELECT Link.id, Link.url, projectId, allowedHostnames FROM Link LEFT JOIN Project ON Link.projectId = Project.id WHERE domain = ? AND `key` = ?",
-        [domain, punyEncode(decodeURIComponent(key))],
-      );
-
-      const link =
-        rows && Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+      const link = await getLinkWithAllowedHostnames(domain, key);
 
       if (!link) {
         throw new DubApiError({
@@ -63,25 +53,7 @@ export const POST = withAxiom(
       }
 
       const allowedHostnames = link.allowedHostnames;
-
-      if (allowedHostnames && allowedHostnames.length > 0) {
-        const source = req.headers.get("referer") || req.headers.get("origin");
-        const sourceUrl = source ? new URL(source) : null;
-        const hostname = sourceUrl?.hostname.replace(/^www\./, "");
-
-        if (!hostname || !allowedHostnames.includes(hostname)) {
-          console.error("Hostname not allowed.", {
-            hostname,
-            allowedHostnames,
-          });
-          throw new DubApiError({
-            code: "forbidden",
-            message: `Hostname ${hostname} not included in allowed hostnames (${allowedHostnames.join(
-              ", ",
-            )}).`,
-          });
-        }
-      }
+      verifyAnalyticsAllowedHostnames({ allowedHostnames, req });
 
       const cacheKey = `recordClick:${link.id}:${ip}`;
       let clickId = await redis.get<string>(cacheKey);
