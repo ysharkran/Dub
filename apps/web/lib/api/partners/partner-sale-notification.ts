@@ -1,6 +1,6 @@
 import { limiter } from "@/lib/cron/limiter";
 import { sendEmailViaResend } from "@dub/email/resend";
-import { NewSaleCreated } from "@dub/email/templates/new-sale-created";
+import { NewSaleAlertPartner } from "@dub/email/templates/new-sale-alert-partner";
 import { prismaEdge } from "@dub/prisma/edge";
 
 export async function sendPartnerSaleNotification({
@@ -42,7 +42,7 @@ export async function sendPartnerSaleNotification({
           subject: "You just made a sale via Dub Partners!",
           from: "Dub Partners <system@dub.co>",
           email: user.email!,
-          react: NewSaleCreated({
+          react: NewSaleAlertPartner({
             email: user.email!,
             program,
             partner,
