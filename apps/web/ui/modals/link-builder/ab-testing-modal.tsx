@@ -4,7 +4,7 @@ import {
   MIN_TEST_PERCENTAGE,
 } from "@/lib/zod/schemas/links";
 import { useAvailableDomains } from "@/ui/links/use-available-domains";
-import { useEndABTestingModal } from "@/ui/modals/link-builder/end-ab-testing-modal";
+import { useEndABTestingModal } from "@/ui/modals/link-builder/ab-testing/end-ab-testing-modal";
 import { BusinessBadgeTooltip } from "@/ui/shared/business-badge-tooltip";
 import { X } from "@/ui/shared/icons";
 import {
