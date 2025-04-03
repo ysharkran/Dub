@@ -77,13 +77,15 @@ export const POST = withReferralsEmbedToken(
       });
     }
 
-    const partnerLink = LinkSchema.pick({
+    const partnerLink = await createLink(link);
+
+    const createdLink = LinkSchema.pick({
       id: true,
       domain: true,
       key: true,
       url: true,
-    }).parse(await createLink(link));
+    }).parse(partnerLink);
 
-    return NextResponse.json(partnerLink, { status: 201 });
+    return NextResponse.json(createdLink, { status: 201 });
   },
 );
