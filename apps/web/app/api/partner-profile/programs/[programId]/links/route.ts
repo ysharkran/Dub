@@ -80,7 +80,7 @@ export const POST = withPartnerProfile(
         id: program.workspaceId,
         plan: "business",
       },
-      userId: session.user.id,
+      userId: session.user.id, // TODO: Hm, this is the partner user, not the workspace user?
       skipFolderChecks: true, // can't be changed by the partner
       skipProgramChecks: true, // can't be changed by the partner
       skipExternalIdChecks: true, // can't be changed by the partner
