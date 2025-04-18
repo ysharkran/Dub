@@ -3,7 +3,7 @@ import "dotenv-flow/config";
 import { tb } from "../../lib/tinybird/client";
 import { recordSaleWithTimestamp } from "../../lib/tinybird/record-sale";
 
-export const getSaleEvent = tb.buildPipe({
+const getSaleEvent = tb.buildPipe({
   pipe: "get_sale_event",
   parameters: z.object({
     eventId: z.string(),
@@ -42,6 +42,12 @@ async function main() {
     }),
     deleteData({
       dataSource: "dub_sale_events_mv",
+      eventId,
+      columnName,
+      oldValue: oldData[columnName],
+    }),
+    deleteData({
+      dataSource: "dub_sale_events_id",
       eventId,
       columnName,
       oldValue: oldData[columnName],
