@@ -7,6 +7,8 @@ import { HelpButtonRSC } from "../sidebar/help-button-rsc";
 import UserDropdownOld from "../sidebar/user-dropdown-old";
 import { NavButton } from "./nav-button";
 
+export * from "./page-content-old";
+
 export function PageContent({
   title,
   titleBackButtonLink,
