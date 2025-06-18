@@ -57,7 +57,7 @@ export function TopPartnersBlock() {
               target="_blank"
               className="text-content-default group flex h-10 items-center justify-between text-xs font-medium"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-2">
                 <img
                   src={
                     partner.partner.image ||
@@ -66,7 +66,7 @@ export function TopPartnersBlock() {
                   alt={`${partner.partner.name} avatar`}
                   className="size-4 rounded-full"
                 />
-                <span>{partner.partner.name}</span>
+                <span className="min-w-0 truncate">{partner.partner.name}</span>
                 <ArrowUpRight className="text-content-emphasis size-2.5 -translate-x-0.5 opacity-0 transition-[opacity,transform] group-hover:translate-x-0 group-hover:opacity-100 [&_*]:stroke-2" />
               </div>
 
