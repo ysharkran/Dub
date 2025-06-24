@@ -287,15 +287,7 @@ export function ProgramPartnersApplicationsPageClient() {
     onPaginationChange: setPagination,
     columnVisibility,
     onColumnVisibilityChange: setColumnVisibility,
-    sortableColumns: [
-      "createdAt",
-      "clicks",
-      "leads",
-      "sales",
-      "saleAmount",
-      "commissions",
-      "netRevenue",
-    ],
+    sortableColumns: ["createdAt"],
 
     sortBy,
     sortOrder,
