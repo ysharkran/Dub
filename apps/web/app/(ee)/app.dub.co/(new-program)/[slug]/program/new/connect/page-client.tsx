@@ -1,13 +1,13 @@
 "use client";
 
 import { ProgramData } from "@/lib/types";
+import { Guide } from "@/ui/guides/guide";
+import { GuideList } from "@/ui/guides/guide-list";
+import { guides, IntegrationGuide } from "@/ui/guides/integrations";
 import { getDomainWithoutWWW } from "@dub/utils";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
-import { Guide } from "./guide";
-import { GuideList } from "./guide-list";
-import { guides, IntegrationGuide } from "./integration-guides";
 
 interface PageClientProps {
   markdown: string | null;
