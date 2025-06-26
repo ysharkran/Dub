@@ -3,20 +3,16 @@
 import useProgramEnrollments from "@/lib/swr/use-program-enrollments";
 import { PageWidthWrapper } from "@/ui/layout/page-width-wrapper";
 import { ProgramCard, ProgramCardSkeleton } from "@/ui/partners/program-card";
-import { ProgramInviteCard } from "@/ui/partners/program-invite-card";
 import { AnimatedEmptyState } from "@/ui/shared/animated-empty-state";
 import { CircleDollar, GridIcon } from "@dub/ui/icons";
 
 export function PartnersDashboardPageClient() {
-  const { programEnrollments, isLoading } = useProgramEnrollments({
-    includeRewardsDiscounts: true,
-  });
+  const { programEnrollments: allProgramEnrollments, isLoading } =
+    useProgramEnrollments({
+      includeRewardsDiscounts: true,
+    });
 
-  const invitedProgramEnrollments = programEnrollments?.filter(
-    (programEnrollment) => programEnrollment.status === "invited",
-  );
-
-  const otherProgramEnrollments = programEnrollments?.filter(
+  const programEnrollments = allProgramEnrollments?.filter(
     (programEnrollment) => programEnrollment.status !== "invited",
   );
 
@@ -38,25 +34,14 @@ export function PartnersDashboardPageClient() {
           learnMoreHref="https://d.to/conversions"
         />
       ) : (
-        <div className="mt-3.5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {isLoading ? (
-            Array.from({ length: 3 }).map((_, idx) => (
-              <ProgramCardSkeleton key={idx} />
-            ))
-          ) : (
-            <>
-              {invitedProgramEnrollments?.map((programEnrollment, idx) => (
-                <ProgramInviteCard
-                  key={idx}
-                  programEnrollment={programEnrollment}
-                />
-              ))}
-
-              {otherProgramEnrollments?.map((programEnrollment, idx) => (
+        <div className="@md/page:grid-cols-2 @3xl/page:grid-cols-3 grid gap-4">
+          {isLoading
+            ? Array.from({ length: 3 }).map((_, idx) => (
+                <ProgramCardSkeleton key={idx} />
+              ))
+            : programEnrollments?.map((programEnrollment, idx) => (
                 <ProgramCard key={idx} programEnrollment={programEnrollment} />
               ))}
-            </>
-          )}
         </div>
       )}
     </PageWidthWrapper>
