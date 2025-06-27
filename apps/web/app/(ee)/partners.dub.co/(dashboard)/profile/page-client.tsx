@@ -6,7 +6,6 @@ import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { PartnerProps, PayoutsCount } from "@/lib/types";
 import { PageWidthWrapper } from "@/ui/layout/page-width-wrapper";
 import { CountryCombobox } from "@/ui/partners/country-combobox";
-import { OnlinePresenceForm } from "@/ui/partners/online-presence-form";
 import {
   Button,
   buttonVariants,
@@ -43,39 +42,6 @@ export function ProfileSettingsPageClient() {
             {error ? (
               <span className="text-sm text-neutral-500">
                 Failed to load profile data
-              </span>
-            ) : (
-              <LoadingSpinner />
-            )}
-          </div>
-        )}
-      </div>
-
-      <div
-        className="max-w-screen-md rounded-lg border border-neutral-200 bg-white"
-        id="online-presence"
-      >
-        <div className="border-b border-neutral-200 p-6">
-          <h2 className="text-xl font-medium text-neutral-800">
-            Online presence
-          </h2>
-          <p className="text-sm text-neutral-700">
-            These improve your reputation score and rank you higher.{" "}
-          </p>
-        </div>
-        {partner ? (
-          <OnlinePresenceForm
-            partner={partner}
-            variant="settings"
-            onSubmitSuccessful={() => {
-              toast.success("Online presence updated successfully.");
-            }}
-          />
-        ) : (
-          <div className="flex h-32 w-full items-center justify-center">
-            {error ? (
-              <span className="text-sm text-neutral-500">
-                Failed to load online presence data
               </span>
             ) : (
               <LoadingSpinner />
