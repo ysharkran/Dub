@@ -18,9 +18,11 @@ import { Footer } from "../components/footer";
 export default function PartnerPayoutWithdrawalInitiated({
   email = "panic@thedis.co",
   amount = 45590,
+  expectedDate = "Aug 4",
 }: {
   email: string;
   amount: number;
+  expectedDate: string;
 }) {
   const amountInDollars = currencyFormatter(amount / 100, {
     minimumFractionDigits: 2,
@@ -47,13 +49,14 @@ export default function PartnerPayoutWithdrawalInitiated({
               <span className="font-semibold text-neutral-800">
                 {amountInDollars}
               </span>{" "}
-              is being transferred to your bank account.
+              is being transferred from your Stripe Express account to your
+              connected bank account.
             </Text>
 
             <Text className="text-sm leading-6 text-neutral-600">
-              Depending on your bank's location, this process can{" "}
+              The funds are expected to arrive in your bank account by{" "}
               <span className="font-semibold text-neutral-800">
-                can take anywhere between 1-14 business days
+                {expectedDate}
               </span>
               . If there are any delays, please contact{" "}
               <Link
