@@ -4,7 +4,7 @@ import { ProgramCommunication } from "./page-client";
 
 export default function ProgramSettingsCommunicationPage() {
   return (
-    <PageContent title="Communication">
+    <PageContent title="Help & Support">
       <PageWidthWrapper className="mb-8">
         <ProgramCommunication />
       </PageWidthWrapper>
