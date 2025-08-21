@@ -1,4 +1,4 @@
-import { cn, DUB_WORDMARK } from "@dub/utils";
+import { DUB_WORDMARK } from "@dub/utils";
 import {
   Body,
   Container,
@@ -12,6 +12,7 @@ import {
   Tailwind,
   Text,
 } from "@react-email/components";
+import { BountyThumbnailImage } from "src/components/bounty-thumbnail";
 import { Footer } from "../components/footer";
 
 export default function BountySubmitted({
@@ -92,30 +93,5 @@ export default function BountySubmitted({
         </Body>
       </Tailwind>
     </Html>
-  );
-}
-
-export function BountyThumbnailImage({
-  type,
-  className,
-}: {
-  type: "performance" | "submission";
-  className?: string;
-}) {
-  return (
-    <img
-      {...(type === "performance"
-        ? {
-            src: "https://assets.dub.co/icons/trophy.webp",
-            alt: "Trophy thumbnail",
-          }
-        : {
-            src: "https://assets.dub.co/icons/heart.webp",
-            alt: "Heart thumbnail",
-          })}
-      width={118}
-      height={118}
-      className={cn("size-full object-contain", className)}
-    />
   );
 }
