@@ -1,11 +1,11 @@
 import { HUBSPOT_API_HOST } from "./constants";
 import { hubSpotContactSchema } from "./schema";
 
-export async function getContact({
+export async function getHubSpotContact({
   contactId,
   accessToken,
 }: {
-  contactId: number;
+  contactId: number | string;
   accessToken: string;
 }) {
   try {
@@ -28,7 +28,7 @@ export async function getContact({
     return hubSpotContactSchema.parse(result);
   } catch (error) {
     console.error(
-      `Failed to retrieve contact ${contactId} from HubSpot: ${error}`,
+      `[HubSpot] Failed to retrieve contact ${contactId}: ${error}`,
     );
     return null;
   }
