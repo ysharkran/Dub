@@ -1,6 +1,7 @@
 "use client";
 
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
+import { PartnerUserProps } from "@/lib/types";
 import { PageContent } from "@/ui/layout/page-content";
 import { PageWidthWrapper } from "@/ui/layout/page-width-wrapper";
 import { useInvitePartnerMemberModal } from "@/ui/modals/invite-partner-member-modal";
@@ -35,15 +36,6 @@ import { UserMinus, UserPlus } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
-
-type PartnerUserProps = {
-  id: string | null; // null for invites
-  name: string | null;
-  email: string;
-  role: PartnerRole;
-  image: string | null;
-  createdAt: Date;
-};
 
 export function ProfileMembersPageClient() {
   const { partner } = usePartnerProfile();
