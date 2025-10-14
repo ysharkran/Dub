@@ -1,3 +1,4 @@
+import { mutatePrefix } from "@/lib/swr/mutate";
 import usePartnerProfile from "@/lib/swr/use-partner-profile";
 import { PartnerUserProps } from "@/lib/swr/use-partner-profile-users";
 import { PartnerRole } from "@dub/prisma/client";
@@ -10,25 +11,24 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
-import { mutate } from "swr";
 
-function EditPartnerUserModal({
-  showEditUserModal,
-  setShowEditUserModal,
+function UpdatePartnerUserModal({
+  showUpdateUserModal,
+  setShowUpdateUserModal,
   user,
   role,
 }: {
-  showEditUserModal: boolean;
-  setShowEditUserModal: Dispatch<SetStateAction<boolean>>;
+  showUpdateUserModal: boolean;
+  setShowUpdateUserModal: Dispatch<SetStateAction<boolean>>;
   user: PartnerUserProps;
   role: PartnerRole;
 }) {
-  const [editing, setEditing] = useState(false);
+  const [updating, setUpdating] = useState(false);
   const { partner } = usePartnerProfile();
   const { id: userId, name, email } = user;
 
   const updateRole = async () => {
-    setEditing(true);
+    setUpdating(true);
 
     try {
       const response = await fetch("/api/partner-profile/users", {
@@ -40,25 +40,26 @@ function EditPartnerUserModal({
         }),
       });
 
-      if (response.ok) {
-        await mutate("/api/partner-profile/users");
-        setShowEditUserModal(false);
-        toast.success(
-          `Successfully changed ${name || email}'s role to ${role}.`,
-        );
-      } else {
+      if (!response.ok) {
         const { error } = await response.json();
-        toast.error(error.message);
+        throw new Error(error.message);
       }
+
+      await mutatePrefix("/api/partner-profile/users");
+      setShowUpdateUserModal(false);
+      toast.success(`Successfully updated the role to ${role}.`);
     } catch (error) {
-      toast.error("Failed to update role");
+      toast.error(error.message || "Failed to update role");
     } finally {
-      setEditing(false);
+      setUpdating(false);
     }
   };
 
   return (
-    <Modal showModal={showEditUserModal} setShowModal={setShowEditUserModal}>
+    <Modal
+      showModal={showUpdateUserModal}
+      setShowModal={setShowUpdateUserModal}
+    >
       <div className="flex flex-col items-center justify-center space-y-3 border-b border-neutral-200 px-4 py-4 pt-8 sm:px-16">
         {partner?.image ? (
           <BlurImage
@@ -88,38 +89,37 @@ function EditPartnerUserModal({
             <p className="text-xs text-neutral-500">{email}</p>
           </div>
         </div>
-        <Button text="Confirm" loading={editing} onClick={updateRole} />
+        <Button text="Confirm" loading={updating} onClick={updateRole} />
       </div>
     </Modal>
   );
 }
 
-export function useEditPartnerUserModal({
+export function useUpdatePartnerUserModal({
   user,
   role,
 }: {
   user: PartnerUserProps;
   role: PartnerRole;
 }) {
-  const [showEditUserModal, setShowEditUserModal] = useState(false);
+  const [showUpdateUserModal, setShowUpdateUserModal] = useState(false);
 
-  const EditUserModalCallback = useCallback(() => {
+  const UpdateUserModalCallback = useCallback(() => {
     return (
-      <EditPartnerUserModal
-        showEditUserModal={showEditUserModal}
-        setShowEditUserModal={setShowEditUserModal}
+      <UpdatePartnerUserModal
+        showUpdateUserModal={showUpdateUserModal}
+        setShowUpdateUserModal={setShowUpdateUserModal}
         user={user}
         role={role}
       />
     );
-  }, [showEditUserModal, setShowEditUserModal, user, role]);
+  }, [showUpdateUserModal, setShowUpdateUserModal, user, role]);
 
   return useMemo(
     () => ({
-      setShowEditUserModal,
-      EditUserModal: EditUserModalCallback,
+      setShowUpdateUserModal,
+      UpdateUserModal: UpdateUserModalCallback,
     }),
-    [setShowEditUserModal, EditUserModalCallback],
+    [setShowUpdateUserModal, UpdateUserModalCallback],
   );
 }
-
