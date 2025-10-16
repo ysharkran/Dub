@@ -16,6 +16,7 @@ import { Footer } from "../components/footer";
 
 export default function PartnerInvite({
   email = "panic@thedis.co",
+  name = "John Doe",
   program = {
     name: "Acme",
     slug: "acme",
@@ -23,6 +24,7 @@ export default function PartnerInvite({
   },
 }: {
   email: string;
+  name?: string;
   program: {
     name: string;
     slug: string;
@@ -35,7 +37,7 @@ export default function PartnerInvite({
       <Preview>Sign up for {program.name}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white font-sans">
-          <Container className="mx-auto my-10 max-w-[600px] rounded border border-solid border-neutral-200 px-10 py-5">
+          <Container className="mx-auto my-8 max-w-[600px] px-8 py-8">
             <Section className="mb-8 mt-6">
               <Img
                 src={program.logo || "https://assets.dub.co/logo.png"}
@@ -44,9 +46,14 @@ export default function PartnerInvite({
               />
             </Section>
 
-            <Heading className="mx-0 p-0 text-lg font-medium text-black">
-              {program.name} invited you to join Dub Partners
+            <Heading className="bt-5 mx-0 mt-10 p-0 text-lg font-medium text-black">
+              You've been invited
             </Heading>
+
+            <Text className="text-sm leading-6 text-neutral-600">
+              {name && <>Hi {name}, </>}
+              {program.name} invited you to join their program on Dub Partners.
+            </Text>
 
             <Text className="text-sm leading-6 text-neutral-600">
               {program.name} uses{" "}
@@ -57,8 +64,8 @@ export default function PartnerInvite({
               >
                 Dub Partners
               </Link>{" "}
-              to power their affiliate program and wants to partner with great
-              people like yourself!
+              to power their partner program and wants to work with great people
+              like you!
             </Text>
 
             <Section className="mb-12 mt-8">
