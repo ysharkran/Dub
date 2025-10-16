@@ -19,9 +19,9 @@ import { Footer } from "../components/footer";
 export default function DuplicatePayoutMethod({
   email = "panic@thedis.co",
   payoutMethod = {
-    account_holder_name: "Tanjim Turjim",
-    bank_name: "THE CITY BANK PLC",
-    last4: "3001",
+    account_holder_name: "Brendon Urie",
+    bank_name: "BANK OF AMERICA, N.A.",
+    last4: "1234",
     routing_number: "1234567890",
   },
 }: {
