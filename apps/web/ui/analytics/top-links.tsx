@@ -9,7 +9,7 @@ import TagBadge from "../links/tag-badge";
 import { AnalyticsCard } from "./analytics-card";
 import { AnalyticsLoadingSpinner } from "./analytics-loading-spinner";
 import { AnalyticsContext } from "./analytics-provider";
-import BarList from "./bar-list";
+import { BarList } from "./bar-list";
 import { useAnalyticsFilterOption } from "./utils";
 
 type TabId = "links" | "urls";
@@ -53,11 +53,7 @@ const TAB_CONFIG: Record<
   },
 };
 
-export default function TopLinks({
-  filterLinks = true,
-}: {
-  filterLinks?: boolean;
-}) {
+export function TopLinks({ filterLinks = true }: { filterLinks?: boolean }) {
   const { queryParams, searchParams } = useRouterStuff();
 
   const { selectedTab, saleUnit, adminPage, partnerPage } =
